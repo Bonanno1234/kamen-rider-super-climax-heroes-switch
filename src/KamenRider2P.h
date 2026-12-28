@@ -115,11 +115,21 @@ inline bool UpdateAndCheckPlayer2() {
 		}
 	}
 
-	// L3 + R3 on ANY connected controller opens the PPSSPP Pause Menu (thread-safe UIMessage)
+	// L3 + R3 on ANY full controller, OR (Minus + StickL) / (Plus + StickR) on single horizontal Joy-Con opens PPSSPP Pause Menu
 	constexpr u64 kPauseCombo = HidNpadButton_StickL | HidNpadButton_StickR;
-	bool comboNow = hh && ((padGetButtons(&g_padHandheld) & kPauseCombo) == kPauseCombo);
+	constexpr u64 kPauseComboJoyL = HidNpadButton_Minus | HidNpadButton_StickL;
+	constexpr u64 kPauseComboJoyR = HidNpadButton_Plus | HidNpadButton_StickR;
+	auto isPausePressed = [&](const PadState &p) -> bool {
+		const u64 btn = padGetButtons(&p);
+		if ((btn & kPauseCombo) == kPauseCombo) return true;
+		const u32 st = padGetStyleSet(&p);
+		if ((st & HidNpadStyleTag_NpadJoyLeft) && (btn & kPauseComboJoyL) == kPauseComboJoyL) return true;
+		if ((st & HidNpadStyleTag_NpadJoyRight) && (btn & kPauseComboJoyR) == kPauseComboJoyR) return true;
+		return false;
+	};
+	bool comboNow = hh && isPausePressed(g_padHandheld);
 	for (int i = 0; i < extCount && !comboNow; ++i) {
-		if ((padGetButtons(ext[i]) & kPauseCombo) == kPauseCombo) {
+		if (isPausePressed(*ext[i])) {
 			comboNow = true;
 		}
 	}
@@ -164,35 +174,39 @@ inline void ReadSwitchPadToPSP(const PadState &pad, u32 &outButtons, u8 &outLx, 
 	const u32 style = padGetStyleSet(&pad);
 
 	if (style & HidNpadStyleTag_NpadJoyLeft) {
-		if (b & HidNpadButton_Right)  outButtons |= CTRL_TRIANGLE;
-		if (b & HidNpadButton_Up)     outButtons |= CTRL_SQUARE;
-		if (b & HidNpadButton_Left)   outButtons |= CTRL_CROSS;
-		if (b & HidNpadButton_Down)   outButtons |= CTRL_CIRCLE;
+		// Left Joy-Con held horizontally (rotated 90 deg CCW: SL/SR on top, stick on left, 4 buttons on right)
+		if (b & HidNpadButton_Right)  outButtons |= CTRL_TRIANGLE; // Top
+		if (b & HidNpadButton_Up)     outButtons |= CTRL_SQUARE;   // Left
+		if (b & HidNpadButton_Left)   outButtons |= CTRL_CROSS;    // Bottom
+		if (b & HidNpadButton_Down)   outButtons |= CTRL_CIRCLE;   // Right
 		if (b & (HidNpadButton_LeftSL | HidNpadButton_L | HidNpadButton_ZL)) outButtons |= CTRL_LTRIGGER;
 		if (b & HidNpadButton_LeftSR) outButtons |= CTRL_RTRIGGER;
 		if (b & HidNpadButton_Minus)  outButtons |= CTRL_START;
 		if (b & HidNpadButton_StickL) outButtons |= CTRL_SELECT;
 
+		// Rotate stick 90 deg CCW -> D-pad only (keep PSP analog centered at 128,128)
 		HidAnalogStickState st = padGetStickPos(&pad, 0);
-		u8 sx = StickAxisToPSP(st.x, false);
-		u8 sy = StickAxisToPSP(st.y, true);
+		u8 sx = StickAxisToPSP(-static_cast<s32>(st.y), false);
+		u8 sy = StickAxisToPSP(static_cast<s32>(st.x), true);
 		if (sy < 64)  outButtons |= CTRL_UP;
 		if (sy > 192) outButtons |= CTRL_DOWN;
 		if (sx < 64)  outButtons |= CTRL_LEFT;
 		if (sx > 192) outButtons |= CTRL_RIGHT;
 	} else if (style & HidNpadStyleTag_NpadJoyRight) {
-		if (b & HidNpadButton_Y)       outButtons |= CTRL_TRIANGLE;
-		if (b & HidNpadButton_B)       outButtons |= CTRL_SQUARE;
-		if (b & HidNpadButton_A)       outButtons |= CTRL_CROSS;
-		if (b & HidNpadButton_X)       outButtons |= CTRL_CIRCLE;
+		// Right Joy-Con held horizontally (rotated 90 deg CW: SL/SR on top, stick on left, ABXY on right)
+		if (b & HidNpadButton_Y)       outButtons |= CTRL_TRIANGLE; // Top
+		if (b & HidNpadButton_B)       outButtons |= CTRL_SQUARE;   // Left
+		if (b & HidNpadButton_A)       outButtons |= CTRL_CROSS;    // Bottom
+		if (b & HidNpadButton_X)       outButtons |= CTRL_CIRCLE;   // Right
 		if (b & HidNpadButton_RightSL) outButtons |= CTRL_LTRIGGER;
 		if (b & (HidNpadButton_RightSR | HidNpadButton_R | HidNpadButton_ZR)) outButtons |= CTRL_RTRIGGER;
 		if (b & HidNpadButton_Plus)    outButtons |= CTRL_START;
 		if (b & HidNpadButton_StickR)  outButtons |= CTRL_SELECT;
 
+		// Rotate stick 90 deg CW -> D-pad only (keep PSP analog centered at 128,128)
 		HidAnalogStickState st = padGetStickPos(&pad, 1);
-		u8 sx = StickAxisToPSP(st.x, false);
-		u8 sy = StickAxisToPSP(st.y, true);
+		u8 sx = StickAxisToPSP(static_cast<s32>(st.y), false);
+		u8 sy = StickAxisToPSP(-static_cast<s32>(st.x), true);
 		if (sy < 64)  outButtons |= CTRL_UP;
 		if (sy > 192) outButtons |= CTRL_DOWN;
 		if (sx < 64)  outButtons |= CTRL_LEFT;
