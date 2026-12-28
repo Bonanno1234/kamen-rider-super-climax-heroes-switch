@@ -109,7 +109,7 @@ The script automatically:
 > **Tip**: Subsequent rebuilds after editing `src/KamenRider2P.h` or `patches/apply_krsch_patch.py` use incremental Ninja builds and finish in seconds.
 
 ---
-
+<img width="1280" height="720" alt="2026122900111900" src="https://github.com/user-attachments/assets/543aad8f-6ef9-48a7-b99f-ccf0378f2f0c" />
 ## 🎮 Installation & Controls on Nintendo Switch
 
 - **Option 1 — Standalone Home Menu `.nsp`**:
