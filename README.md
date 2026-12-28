@@ -4,13 +4,14 @@
 > Native 2-Player Local Multiplayer (Wii-style 2P) + Standalone Home Menu `.nsp` & Homebrew `.nro` patches for **Kamen Rider: Chou Climax Heroes** (`NPJH-50691`) on Nintendo Switch (Horizon OS, verified up to **FW 23.0.0**).
 
 ---
-<img width="1280" height="720" alt="2026122812021000" src="https://github.com/user-attachments/assets/f948191c-484e-45aa-91d6-6ad852bc504f" />
 
 ## ✨ What Makes This Release Special?
 
 Originally released on PSP in Japan (`NPJH-50691`), *Kamen Rider: Super Climax Heroes* only supported single-player or wireless Ad-Hoc play on PSP — leaving local couch 2-player battles exclusive to the Wii version.
 
 This project brings the complete **2-Player couch multiplayer experience** to **Nintendo Switch** via a custom-patched PPSSPP-Switch runtime, supporting both **Homebrew `.nro`** and a **100% standalone Home Menu `.nsp`** (with working Save/Load, built-in cheats, and zero-stutter combat tuning):
+
+<img width="1280" height="720" alt="2026122823560900" src="https://github.com/user-attachments/assets/a9e524b1-e4ca-4fb6-ab7a-e7e98e0bef82" />
 
 - **Native 2-Player Local Multiplayer (`src/KamenRider2P.h`)**:
   - Hooks `sceCtrl` and scans PSP memory via fast native pointers with a 4 ms poll cache (zero frame-pacing stutter when Controller 2 is connected).
@@ -49,7 +50,7 @@ This project brings the complete **2-Player couch multiplayer experience** to **
 ```
 
 ---
-
+<img width="1280" height="720" alt="2026122812021000" src="https://github.com/user-attachments/assets/f948191c-484e-45aa-91d6-6ad852bc504f" />
 ## 🛠️ How to Build From Source
 
 ### Prerequisites
