@@ -1,9 +1,10 @@
 # Kamen Rider: Super Climax Heroes — Nintendo Switch 2P & Standalone NSP Edition
-
+<img width="1280" height="720" alt="2026122811175700" src="https://github.com/user-attachments/assets/11d5d695-b9c2-42f0-973a-8446158b9ee0" />
 > **Engsub & Switch 2P Port by Bonano**  
 > Native 2-Player Local Multiplayer (Wii-style 2P) + Standalone Home Menu `.nsp` & Homebrew `.nro` patches for **Kamen Rider: Chou Climax Heroes** (`NPJH-50691`) on Nintendo Switch (Horizon OS, verified up to **FW 23.0.0**).
 
 ---
+<img width="1280" height="720" alt="2026122812021000" src="https://github.com/user-attachments/assets/f948191c-484e-45aa-91d6-6ad852bc504f" />
 
 ## ✨ What Makes This Release Special?
 
@@ -28,7 +29,7 @@ This project brings the complete **2-Player couch multiplayer experience** to **
   - `config/NPJH50691_ppsspp.ini`: Tuned for smooth explosion/particle effects and fast stage loading (`SkipGPUReadbackMode = 1`, `BloomHack = 1`, `SoftwareSkinning = True`, `IOTimingMethod = 0`, `CPUSpeed = 0`).
 
 ---
-
+<img width="1280" height="720" alt="2026122823005600" src="https://github.com/user-attachments/assets/b3d29055-a152-4906-a51d-fa9cf7ea0ac6" />
 ## 📁 Repository Structure
 
 ```text
